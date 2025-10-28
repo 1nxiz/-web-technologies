@@ -1,26 +1,24 @@
-import React from 'react';
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
+import { Participant } from "./types/Participant";
+import { WinnersList } from "./components/WinnersList";
+import { RegisterForm } from "./components/RegisterForm";
+import { ParticipantsTable } from "./components/ParticipantsTable";
 
 function App() {
+  const [participants, setParticipants] = useState<Participant[]>([]);
+
+  const handleAdd = (p: Participant) => {
+    setParticipants([...participants, p]);
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="container py-5">
+      <WinnersList participants={participants} />
+      <RegisterForm onAdd={handleAdd} />
+      <ParticipantsTable participants={participants} />
     </div>
   );
 }
 
 export default App;
+
